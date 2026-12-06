@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Would You Bet On It</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday classroom talk, a little playful, the research kept exact
+   IDEA a carnival betting booth: a felt-free counter with nickels, red-and-silver coins, a posted prize board
+   PICTURE each game is the picture: the live board, coins, dice table, bankroll line, card
+   COLOUR white ground, near-black ink, coin red for the bet that matters, silver grey for the other side
+   TYPE Archivo wide and heavy for titles, Archivo regular for text
+   LAYOUT one slide per screen, sideways deck; game left with its readout right on a laptop, stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131110);--ink:light-dark(#151312,#f2eee8);--soft:light-dark(#5d5853,#aaa39b);--line:light-dark(#e3dfd9,#2d2926);--panel:light-dark(#f4f2ee,#1d1a18);--red:light-dark(#c8241b,#ff5d4f);--silver:light-dark(#a3a6aa,#6c7075);--good:light-dark(#1f5fbf,#7fb2ff);--gold:light-dark(#e0a526,#f2c14e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:19px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
+h1,h2{font-stretch:118%;font-weight:850;line-height:1.05;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,52px)}
+h3{font-size:21px;margin:0 0 .3em;font-weight:750}
+p{margin:0 0 .8em}
+button{font:inherit;font-size:17px;font-weight:650;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}button:focus-visible{outline:3px solid var(--good);outline-offset:2px}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+button.go:hover{filter:brightness(1.08)}
+.small{font-size:15px;color:var(--soft)}
+.cite{color:var(--soft);white-space:nowrap}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+#deck{height:calc(100% - 64px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.label{font-size:16px;color:var(--soft);margin-bottom:10px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.box{background:var(--panel);border-radius:14px;padding:20px}
+.notes{display:none;margin-top:24px;border-top:1px solid var(--line);padding-top:14px;font-size:16px;color:var(--soft)}
+body.shownotes .notes{display:block}
+q{quotes:"\201C" "\201D"}
+blockquote{margin:0 0 16px;padding-left:16px;border-left:3px solid var(--red)}
+#bar{height:64px;display:flex;align-items:center;gap:10px;padding:0 max(5vw,16px);border-top:1px solid var(--line)}
+#count{font-variant-numeric:tabular-nums;color:var(--soft);font-size:16px;margin-right:auto}
+@media(max-width:800px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="deck">
+
+<!-- 1 cover -->
+<section class="slide" aria-label="Cover">
+<style>
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:100%}
+.cover h1{font-size:clamp(46px,7vw,104px)}
+.tray{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,22px);max-width:460px;margin-left:auto}
+.coin{aspect-ratio:1;border-radius:50%;background:var(--silver);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.35)}
+.coin.r{background:var(--red)}
+.flip{animation:flip .5s ease both}
+@keyframes flip{from{transform:rotateX(90deg) translateY(-30px)}to{transform:none}}
+@media(max-width:800px){.cover{grid-template-columns:1fr}.tray{margin:0;max-width:300px}}
+</style>
+<div class="in cover">
+<div>
+<h1>Would you bet on it?</h1>
+<p style="font-size:24px">How gambling affects decision-making</p>
+<p class="small">English 12 research</p>
+<p class="small">Use the arrow keys or the buttons at the bottom. Press N for my notes.</p>
+</div>
+<div class="tray" id="coverTray" aria-label="Nine coins, some red side up"></div>
+</div>
+<aside class="notes">Start by asking: who here has ever bet on anything? Mahjong, cards, a sports game, even a bet with a friend. Today you're going to make four bets, then see what my research says about the choices you just made.</aside>
+</section>
+
+<!-- 2 question -->
+<section class="slide" aria-label="My question">
+<style>
+.lens svg{width:64px;height:64px;margin-bottom:10px}
+</style>
+<div class="in">
+<p class="label">My question</p>
+<h2>How does gambling affect decision-making?</h2>
+<p style="max-width:62ch">The wording never changed. What changed is how I look at it. My research split "gambling" into three questions.</p>
+<div class="three" style="margin-top:22px">
+<div class="box lens"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="var(--red)"/><circle cx="44" cy="22" r="13" fill="var(--silver)"/><circle cx="32" cy="44" r="13" fill="var(--ink)"/></svg><h3>Which game?</h3><p>Casino, mahjong, Texas hold'em, lotteries, horse races. Frey's review covers all kinds. One game can't stand for all of them.</p></div>
+<div class="box lens"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="10" fill="none" stroke="var(--ink)" stroke-width="4"/><circle cx="22" cy="22" r="5" fill="var(--red)"/><circle cx="42" cy="42" r="5" fill="var(--red)"/><circle cx="32" cy="32" r="5" fill="var(--ink)"/></svg><h3>Skill or luck?</h3><p>A coin toss is pure luck. Poker and mahjong reward skill. Does the feeling of control change the bet?</p></div>
+<div class="box lens"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="44" width="44" height="10" rx="5" fill="var(--silver)"/><rect x="10" y="32" width="44" height="10" rx="5" fill="var(--silver)"/><rect x="10" y="20" width="44" height="10" rx="5" fill="var(--red)"/><rect x="10" y="8" width="44" height="10" rx="5" fill="var(--red)"/></svg><h3>How much is at risk?</h3><p>Betting 10% of your money feels different from betting 100%. Does it change the choice, or just the feeling?</p></div>
+</div>
+<aside class="notes">Each game coming up tests one of these with a real casino game: roulette, a dice deal from Vazsonyi, blackjack and baccarat.</aside>
+</div>
+</section>
+
+<!-- 3 sources -->
+<section class="slide" aria-label="My sources">
+<style>
+.tl{position:relative;height:56px;margin:8px 0 24px;border-bottom:2px solid var(--ink)}
+.tl span{position:absolute;bottom:-34px;transform:translateX(-50%);font-size:15px;color:var(--soft);white-space:nowrap}
+.tl i{position:absolute;bottom:-9px;width:16px;height:16px;border-radius:50%;background:var(--red);transform:translateX(-50%)}
+.src{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.src h3{font-size:19px}.src p{font-size:16px}
+@media(max-width:900px){.src{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.src{grid-template-columns:1fr}.tl span{font-size:13px}}
+</style>
+<div class="in">
+<p class="label">My sources, all from JSTOR</p>
+<h2>Four sources, four different angles</h2>
+<div class="tl" aria-hidden="true"><i style="left:4%"></i><span style="left:4%">1962</span><i style="left:44%"></i><span style="left:44%">1984</span><i style="left:56%"></i><span style="left:56%">1990</span><i style="left:96%"></i><span style="left:96%">2012</span></div>
+<div class="src">
+<div class="box"><h3>Munson, 1962</h3><p>A real betting booth at carnivals. People bet their own nickels and didn't know they were being studied.</p><p class="small">Field study, psychology</p></div>
+<div class="box"><h3>Frey, 1984</h3><p>Why people gamble at all, and what the social setting does to them.</p><p class="small">Review, sociology</p></div>
+<div class="box"><h3>Vazsonyi, 1990</h3><p>How people should decide versus how they really decide. Has a bet-size story I turned into a game.</p><p class="small">Overview, decision science</p></div>
+<div class="box"><h3>Jonassen, 2012</h3><p>Normative versus real-world decisions, and why you learn decisions by making them.</p><p class="small">Review, educational psychology</p></div>
+</div>
+<aside class="notes">Each source does something the others can't. Munson is the only one with real people betting real money. Frey explains why people gamble. Vazsonyi and Jonassen give the "should versus does" frame, 22 years apart.</aside>
+</div>
+</section>
+
+<!-- 4 game 1 -->
+<section class="slide" aria-label="Game 1: Roulette">
+<style>
+.rl{display:grid;grid-template-columns:40px repeat(12,minmax(0,1fr));gap:4px}
+.rl button,.out button{min-height:40px;padding:0;border-radius:6px;font-size:15px;font-weight:750;position:relative}
+.rl button{border:0;color:#fff}
+.rl .rd{background:#c8241b}.rl .bk{background:#1d1b1a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}.rl .zr{background:#2a7a4b;grid-row:1/4;grid-column:1}
+.rl button:hover{filter:brightness(1.15)}
+.out{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:4px}
+.has::after{content:attr(data-c);position:absolute;top:-7px;right:-7px;background:var(--gold);color:#111;border-radius:50%;min-width:22px;height:22px;font-size:12px;display:grid;place-items:center;border:2px solid var(--bg)}
+.wheelbox{position:relative;width:min(230px,100%);aspect-ratio:1}
+.wheelbox svg{position:absolute;inset:0;width:100%;height:100%}
+#wheelG{transform-box:fill-box;transform-origin:center;transition:transform 2.6s cubic-bezier(.15,.7,.2,1)}
+.hub{position:absolute;inset:32%;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:30px;font-weight:850;font-stretch:118%;border:2px solid var(--line)}
+.rounds div{display:flex;align-items:center;gap:8px;font-size:15px;margin:3px 0}
+.rounds b{display:block;height:12px;background:var(--red);border-radius:6px}
+.big{font-size:clamp(30px,3.4vw,44px);font-weight:850;font-stretch:118%;font-variant-numeric:tabular-nums}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.rtop{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+@media(max-width:700px){.rl{grid-template-columns:30px repeat(12,minmax(0,1fr));gap:2px}.rl button{font-size:12px;min-height:34px}.out{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<div class="in">
+<p class="label">Game 1 of 4: roulette, compared with Munson (1962)</p>
+<h2>Roulette: safe bet or long shot?</h2>
+<div class="two">
+<div>
+<p>Each click puts a $5 chip down. Bet on a single number (pays 35 to 1) or play it safe with red, black, odd, even or a dozen. You start with $100.</p>
+<div class="rl" id="rl"></div>
+<div class="out" id="out"></div>
+<p class="small" style="margin-top:10px">European wheel: 0 to 36, one green zero. On zero, every outside bet loses.</p>
+</div>
+<div>
+<div class="rtop"><div class="wheelbox"><svg viewBox="-110 -110 220 220" role="img" aria-label="Roulette wheel"><polygon points="0,-108 -7,-96 7,-96" fill="var(--ink)"/><g id="wheelG"></g></svg><div class="hub" id="hub" aria-live="polite">-</div></div>
+<div><div class="big" id="bank">$100</div><p class="small" id="betTotal">No chips down</p></div></div>
+<p id="msg" class="small" aria-live="polite">Place chips, then spin.</p>
+<div class="ctl"><button class="go" id="spinBtn">Spin</button><button id="clearBtn">Take chips back</button><button id="mathBtn">Show the math</button><button id="jackBtn" title="Presenter: the next spin lands on a single number someone bet on">Stage a big win</button></div>
+<h3 style="margin-top:6px">Share of chips on single numbers</h3>
+<div class="rounds" id="rounds"><p class="small">Each spin shows up here.</p></div>
+</div>
+</div>
+<aside class="notes">Let a few spins go. Then press "Stage a big win" before a spin, so it lands on a number somebody picked. That copies the big wins at Munson's carnival late at night. Watch whether more chips go onto single numbers the next round. Then show the math: every roulette bet loses 2.7% on average, so the only thing you're really choosing is how risky to be. Munson's coin game was set up the same way.</aside>
+</div>
+</section>
+
+<!-- 5 debrief 1 -->
+<section class="slide" aria-label="What Munson found">
+<div class="in">
+<p class="label">What happened at the real carnival</p>
+<h2>Small bets, posted odds: the crowd mostly played it smart</h2>
+<div class="two">
+<div>
+<p>Munson's booth used nine coins instead of a wheel, but it worked like roulette. Every bet lost about the same on average, and the only real choice was how risky to be.</p>
+<blockquote>"people can act rationally in terms of the EV-model when a rational course is open to them and it is important for them to do so" <span class="cite">(Munson 642-43)</span></blockquote>
+<p>EV means expected value: what a bet pays back on average. Munson's crowd put more nickels on better-value numbers, even in a <q>hot, humid, exciting, and highly disordered carnival setting</q> <span class="cite">(642)</span>. They also leaned toward <q>the small but frequent rewards of the low-risk offers</q> <span class="cite">(643)</span>.</p>
+<p>Then one player <q>won $12.75 in three of the last four periods,</q> and it led to <q>a tremendous play on the high-variance offers</q> <span class="cite">(643)</span>. The odds hadn't changed. What people had just seen had.</p>
+</div>
+<div class="box">
+<h3>What Munson can't tell us</h3>
+<p>The bets were nickels. Nothing here says what happens with real money at stake.</p>
+<p>It's pure luck, so it says nothing about poker or mahjong.</p>
+<p>He counted nickels, not people, so we don't know who switched after the big win.</p>
+<p>He admits a preference for low risk can't be proven statistically <span class="cite">(643)</span>.</p>
+</div>
+</div>
+<aside class="notes">Compare to what our class did on the roulette wheel. Did we move chips onto single numbers after the staged win? Vazsonyi has a name for it: we give "undue attention to direct experience" (321). That's the clearest place where gambling pulls decisions away from the math.</aside>
+</div>
+</section>
+
+<!-- 6 game 2 -->
+<section class="slide" aria-label="Game 2: Two dice deals">
+<style>
+.dt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.dt th,.dt td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.dt th:first-child,.dt td:first-child{text-align:left}
+.dt tr.hit td{background:color-mix(in srgb,var(--red) 14%,var(--bg));font-weight:750}
+.vote{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;margin:10px 0}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.meter b{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.seg button{border:0;border-radius:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.die{font-size:54px;line-height:1}
+</style>
+<div class="in">
+<p class="label">Game 2 of 4, rebuilt from Vazsonyi (1990)</p>
+<h2>A free deal at the dice table: pick A or B</h2>
+<div class="two">
+<div>
+<div class="seg" role="group" aria-label="Stake size"><button id="smallBtn" aria-pressed="true">Hundreds of dollars</button><button id="bigBtn" aria-pressed="false">Hundreds of thousands</button></div>
+<p>It costs nothing. One die decides what you get.</p>
+<div class="scroll"><table class="dt"><thead><tr><th>Die</th><th>Deal A pays</th><th>Deal B pays</th></tr></thead><tbody id="dealRows"></tbody></table></div>
+<div class="ctl"><button class="go" id="rollBtn">Roll the die</button><button id="revealBtn">Compare the deals</button></div>
+<p id="dealMsg" class="small" aria-live="polite"></p>
+</div>
+<div class="box">
+<h3>Class vote</h3>
+<p class="small">Count hands for each stake.</p>
+<div id="votes"></div>
+<button id="voteReset" style="margin-top:6px">Reset votes</button>
+<div class="die" id="die" aria-hidden="true" style="margin-top:16px"></div>
+</div>
+</div>
+<aside class="notes">Vote with the small stake first, then switch to hundreds of thousands and vote again. Ask anyone who switched to B: why? In Vazsonyi's story an expert picked A for small money but said he'd pick B for big money "because of the regret he would feel with portfolio A, should the number 6 turn up" (320).</aside>
+</div>
+</section>
+
+<!-- 7 debrief 2 -->
+<section class="slide" aria-label="Same odds, bigger stake">
+<div class="in">
+<p class="label">What Vazsonyi and Jonassen say</p>
+<h2>Same odds, bigger stake, different choice</h2>
+<div class="two">
+<div>
+<p>Both deals pay $500 to $1,000 with the same $750 average. A wins on five faces, but loses big on a 6. In Vazsonyi's story, an expert switched to B only when the amount got huge, because of the regret he'd feel if a 6 came up <span class="cite">(320)</span>.</p>
+<p>That's the gap between two kinds of decision theory. One says how people should decide. Vazsonyi says it treats people as <q>superhuman, rational, emotionless beings</q> <span class="cite">(319)</span>. The other describes how they really decide. Jonassen, 22 years later, says <q>People are seldom as rational as normative models assume</q> <span class="cite">(343)</span>.</p>
+</div>
+<div class="box">
+<h3>How much to trust this</h3>
+<p>It's one person's reaction, retold secondhand. Vazsonyi even calls his own article <q>personal and subjective</q> <span class="cite">(317)</span>.</p>
+<p>So this shows that bet size can flip a choice. It doesn't show how often, or at what amount. Our class vote is a second small test.</p>
+</div>
+</div>
+<aside class="notes">Point out that the expected value never changed. If the amount alone flips your choice, then gambling affects decisions through the stake, not through the odds.</aside>
+</div>
+</section>
+
+<!-- 8 game 3 -->
+<section class="slide" aria-label="Game 3: Blackjack, all in or ten percent">
+<style>
+.fig{position:relative;min-height:200px;border:1.5px solid var(--line);border-radius:12px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sim{margin-top:10px}
+.sim .row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 5em 6.5em;gap:10px;align-items:center;font-size:15px;margin:6px 0;font-variant-numeric:tabular-nums}
+.sim .row b{display:block;height:14px;border-radius:7px;background:var(--red)}
+.sim .hd{color:var(--soft)}
+.hands{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;margin:12px 0}
+.pc{display:inline-grid;place-items:center;width:52px;height:74px;border:1.5px solid var(--ink);border-radius:8px;font-weight:800;font-size:21px;margin-right:6px;background:var(--bg)}
+.pc.r{color:var(--red)}.pc.down{background:repeating-linear-gradient(45deg,var(--red) 0 6px,#a01c15 6px 12px);border-color:var(--red)}
+.tot{font-size:15px;color:var(--soft);margin-left:4px}
+#dealerH,#playerH{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:78px}#dealerH .pc,#playerH .pc{margin:0}
+</style>
+<div class="in">
+<p class="label">Game 3 of 4: blackjack, my own simulation (not from a source)</p>
+<h2>Blackjack: all in, or 10%?</h2>
+<div class="two">
+<div>
+<p>You have 100 chips for ten hands. Pick your bet size to deal, then hit or stand. Get closer to 21 than the dealer without going over. Blackjack pays 3 to 2.</p>
+<div class="hands"><span class="small">Dealer</span><div id="dealerH"></div><span class="small">You</span><div id="playerH"></div></div>
+<div class="ctl" id="stakeBtns"><button data-s="0.1">Bet 10%</button><button data-s="0.25">Bet 25%</button><button data-s="0.5">Bet 50%</button><button class="go" data-s="1">All in</button></div>
+<div class="ctl"><button id="hitBtn" disabled>Hit</button><button id="standBtn" disabled>Stand</button><button id="pathReset">Start over</button></div>
+<p id="pathMsg" class="small" aria-live="polite">10 hands left. 100 chips.</p>
+<div class="fig" id="pathFig"><svg id="pathSvg" role="img" aria-label="Your chips after each hand"></svg></div>
+</div>
+<div class="box">
+<h3>Now play it 1,000 times</h3>
+<p class="small">Each line is 1,000 players who play ten hands, always betting the same share, using a standard hit-or-stand strategy.</p>
+<button class="go" id="simBtn">Run 1,000 players each</button>
+<div class="sim" id="sim"></div>
+<p class="small">Simplified rules: one deck shuffled every hand, no splitting or doubling, dealer stands on 17.</p>
+</div>
+</div>
+<aside class="notes">Blackjack is one of the few casino games where your choices matter, but the house still has a small edge. Run the 1,000 players: every bet size loses a little on average, but all-in players almost all go broke while 10% players barely move. Same game, same odds, only the bet size is different. This is my own demo, so I don't cite it as evidence, but it shows what my sources say about the stake.</aside>
+</div>
+</section>
+
+<!-- 9 debrief 3 -->
+<section class="slide" aria-label="The stake is its own decision">
+<div class="in">
+<p class="label">What Frey and Jonassen say about bet size</p>
+<h2>How much to bet is its own decision</h2>
+<div class="three">
+<div class="box"><h3>Bigger stakes feel heavier</h3><p>Frey uses Goffman's idea that gambling is "action": <q>The greater the consequences, the more fateful the enterprise becomes</q> <span class="cite">(Frey 113)</span>.</p></div>
+<div class="box"><h3>Two choices, not one</h3><p>In the risk model Jonassen describes, you choose a betting strategy, then you <q>Make choice of stake</q> based on perceived risk <span class="cite">(346)</span>. The blackjack game tested only that second step.</p></div>
+<div class="box"><h3>Most people keep a limit</h3><p>A 1970s US survey found most gambling was tied to a <q>realistic assessment of income available,</q> except for the <q>1 percent or so</q> of compulsive gamblers <span class="cite">(Frey 119)</span>.</p></div>
+</div>
+<p style="margin-top:22px;max-width:70ch">Put together: when people bet a small share of what they have, they mostly decide sensibly, like Munson's crowd. The trouble starts when the stake grows compared to what you can afford.</p>
+<aside class="notes">None of my sources has data on big real-money bets. Vazsonyi's story, Goffman's idea and Huber's model all point the same way, but it's reasoning, not proof. I'm clear about that in my journal too.</aside>
+</div>
+</section>
+
+<!-- 10 game 4 -->
+<section class="slide" aria-label="Game 4: Baccarat">
+<style>
+.road{display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,30px);grid-auto-columns:30px;gap:4px;overflow-x:auto;padding:8px;border:1.5px solid var(--line);border-radius:12px;margin:12px 0}
+.road span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
+.road .B{background:#c8241b}.road .P{background:#1f5fbf}.road .T{background:#2a7a4b}
+.bhands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0}
+.bhands h3{font-size:18px}
+.pc{display:inline-grid;place-items:center;width:52px;height:74px;border:1.5px solid var(--ink);border-radius:8px;font-weight:800;font-size:21px;margin-right:6px;background:var(--bg)}
+.pc.r{color:var(--red)}
+.bp{background:#1f5fbf;border-color:#1f5fbf;color:#fff}
+</style>
+<div class="in">
+<p class="label">Game 4 of 4: baccarat, skill or luck?</p>
+<h2>Baccarat: can you read the board?</h2>
+<div class="two">
+<div>
+<p>Bet $10 on Player or Banker, whoever gets closer to 9. Tie pays 8 to 1. The dealer follows fixed rules, so you make no choices after you bet. Casinos post a board of past results like this one.</p>
+<div class="road" id="road" aria-label="Past results: B banker, P player, T tie"></div>
+<div class="ctl"><button class="bp" id="betP">Bet Player</button><button class="go" id="betB">Bet Banker</button><button id="betT">Bet Tie</button><button id="bOdds">Show the odds</button></div>
+<p id="bMsg" class="small" aria-live="polite"></p>
+</div>
+<div>
+<div class="bhands"><div><h3>Player <span class="tot" id="pTot"></span></h3><div id="pCards"></div></div><div><h3>Banker <span class="tot" id="bTot"></span></h3><div id="bCards"></div></div></div>
+<div class="big" id="bBank">$100</div>
+<div class="box" style="margin-top:12px">
+<h3>Watch yourself</h3>
+<p id="follow">Bet a few hands. This tracks how often you bet on whoever just won.</p>
+<p class="odds small" id="bOddsBox" hidden>Every hand: Banker wins about 46%, Player about 45%, Tie about 9.5%. The board can't change that, because each hand is dealt fresh.</p>
+</div>
+</div>
+</div>
+<aside class="notes">Ask the class: who looked at the board before betting? Lots of real players chase streaks ("Banker's hot"), but the odds are the same every hand. Baccarat is pure luck that looks like there's something to figure out. Compare it to blackjack in game 3, where hit or stand really changes your chances.</aside>
+</div>
+</section>
+
+<!-- 11 debrief 4 -->
+<section class="slide" aria-label="Feeling in control">
+<div class="in">
+<p class="label">What Frey says about control, and where my sources stop</p>
+<h2>Part of the pull is feeling in control</h2>
+<div class="two">
+<div>
+<blockquote>"By 'beating the system,' or outsmarting it by rational means, these men demonstrated they can exercise control and that for a brief moment they can control their fate." <span class="cite">(Zola qtd. in Frey 112)</span></blockquote>
+<p>For racetrack bettors in Herman's study, gambling was <q>a rare chance to weigh the costs and benefits</q> and make a real decision, something work didn't give them <span class="cite">(Frey 111-12)</span>. Baccarat's scoreboard gives you that feeling even though there's nothing to figure out. In blackjack, your choices really change the odds.</p>
+</div>
+<div class="box">
+<h3>The gap in my research</h3>
+<p>The decision models Jonassen describes assume outcomes <q>depend on chance, nature, and luck</q> <span class="cite">(346)</span>. Roulette, baccarat and Munson's coins all fit that.</p>
+<p>None of my sources tests a game where skill matters, like blackjack, poker or mahjong. So I can't say yet whether skill makes decisions better or just more confident.</p>
+</div>
+</div>
+<aside class="notes">This is the honest gap. I'd like to find a study on poker or another skill game next.</aside>
+</div>
+</section>
+
+<!-- 12 disagreements -->
+<section class="slide" aria-label="Where my sources disagree">
+<style>
+.cmp{width:100%;border-collapse:collapse;font-size:17px}
+.cmp th,.cmp td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font-size:15px;color:var(--soft)}
+</style>
+<div class="in">
+<p class="label">Weighing my sources</p>
+<h2>Where my sources disagree, and what I did</h2>
+<div class="scroll"><table class="cmp">
+<thead><tr><th>Question</th><th>What the sources say</th><th>How I handled it</th></tr></thead>
+<tbody>
+<tr><td>Are gamblers rational?</td><td>Munson's crowd followed expected value. The national survey in Frey says most gambling is "essentially rational." Vazsonyi and Jonassen say people seldom are.</td><td>They're looking at different situations. Munson: small bets, posted odds. The others: decisions in general. So I treat it as "depends on conditions."</td></tr>
+<tr><td>Lab or real money?</td><td>Munson's real-money results went against <q>most of the previous results</q> from labs <span class="cite">(642)</span>.</td><td>I trust Munson most for real betting, but I don't stretch nickel bets to big money.</td></tr>
+<tr><td>Does bet size matter?</td><td>Vazsonyi, Frey (Goffman) and Jonassen all point yes. Munson's stakes were too small to test it.</td><td>My best-supported idea, but labeled as reasoning plus one story, not a proven result.</td></tr>
+<tr><td>Skill or luck?</td><td>Frey: control is part of the draw. Jonassen's models assume luck.</td><td>No source tests skill games, so I made it a discussion question instead of a claim.</td></tr>
+</tbody></table></div>
+<aside class="notes">The one place two very different sources agree is the big-win effect: Munson's field data and Vazsonyi's "undue attention to direct experience" (321) back each other up.</aside>
+</div>
+</section>
+
+<!-- 13 answer -->
+<section class="slide" aria-label="My answer so far">
+<div class="in">
+<p class="label">My tentative answer</p>
+<h2>Gambling bends decisions through what's at stake and what you just saw</h2>
+<div class="two">
+<div>
+<p>Gambling doesn't automatically make people decide badly. With small bets and posted odds, Munson's crowd mostly bet sensibly, and the 1974 national survey Frey reports found most people bet within their means.</p>
+<p>Decisions bend when the stake gets big compared to what you have, when regret and pressure take over (Vazsonyi, Goffman via Frey), and when a win you just watched outweighs the odds (Munson, Vazsonyi). The type of game probably matters too, but that's where my evidence is thinnest.</p>
+</div>
+<div class="box">
+<h3>Still uncertain</h3>
+<p>No source has data on big real-money bets.</p>
+<p>No source tests skill games.</p>
+<p>My newest gambling data is from the 1970s, before phone and online betting.</p>
+<p>The survey Frey reports couldn't tell if gambling causes life problems or the other way around <span class="cite">(120)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 14 discussion -->
+<section class="slide" aria-label="Discussion">
+<style>.qs li{margin-bottom:14px;font-size:22px;max-width:60ch}</style>
+<div class="in">
+<p class="label">Your turn</p>
+<h2>Questions for the class</h2>
+<ol class="qs">
+<li>Did you change your roulette bets after the big win? Why?</li>
+<li>If you switched to Deal B at the big stake, was that a bad decision or a smart one?</li>
+<li>Munson's players were sensible with nickels. At what amount do you think that stops?</li>
+<li>Did the baccarat board change what you bet on, even though every hand has the same odds?</li>
+<li>Does feeling in control, like in blackjack, poker or mahjong, make people decide better or just bet more?</li>
+</ol>
+</div>
+</section>
+
+<!-- 15 works cited -->
+<section class="slide" aria-label="Works Cited">
+<style>.wc p{padding-left:2em;text-indent:-2em;max-width:80ch;font-size:18px;overflow-wrap:anywhere}</style>
+<div class="in wc">
+<h2>Works Cited</h2>
+<p>Frey, James H. "Gambling: A Sociological Review." <i>The Annals of the American Academy of Political and Social Science</i>, vol. 474, July 1984, pp. 107-21. <i>JSTOR</i>, https://doi.org/10.1177/0002716284474001010.</p>
+<p>Jonassen, David H. "Designing for Decision Making." <i>Educational Technology Research and Development</i>, vol. 60, no. 2, Apr. 2012, pp. 341-59. <i>JSTOR</i>, https://doi.org/10.1007/s11423-011-9230-5.</p>
+<p>Munson, Robert F. "Decision-Making in an Actual Gambling Situation." <i>The American Journal of Psychology</i>, vol. 75, no. 4, Dec. 1962, pp. 640-43. <i>JSTOR</i>, https://doi.org/10.2307/1420289.</p>
+<p>Vazsonyi, Andrew. "Decision Making: Normative, Descriptive and Decision Counseling." <i>Managerial and Decision Economics</i>, vol. 11, no. 5, Dec. 1990, pp. 317-25. <i>JSTOR</i>, https://doi.org/10.1002/mde.4090110505.</p>
+</div>
+</section>
+
+</main>
+<nav id="bar"><span id="count">1 / 15</span><button id="notesBtn">Notes</button><button id="prev" aria-label="Previous slide">Back</button><button class="go" id="next" aria-label="Next slide">Next</button></nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const money=c=>'$'+(c/100).toFixed(2);
+
+/* deck navigation */
+const deck=$('deck');const slides=[...deck.children];
+let idx=0,moving=0,settle;
+const cur=()=>moving?idx:Math.round(deck.scrollLeft/deck.clientWidth);
+const upd=()=>{$('count').textContent=(cur()+1)+' / '+slides.length;};
+const go=i=>{idx=Math.max(0,Math.min(slides.length-1,i));moving=1;deck.scrollTo({left:idx*deck.clientWidth});upd();};
+deck.addEventListener('scroll',()=>{clearTimeout(settle);settle=setTimeout(()=>{moving=0;idx=Math.round(deck.scrollLeft/deck.clientWidth);upd();},150);});
+$('prev').onclick=()=>go(cur()-1);$('next').onclick=()=>go(cur()+1);
+$('notesBtn').onclick=()=>document.body.classList.toggle('shownotes');
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur()+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur()-1);}
+  else if(e.key==='n'||e.key==='N'){document.body.classList.toggle('shownotes');}
+});
+addEventListener('resize',()=>go(cur()));
+const NAMES=['cover','question','sources','roulette','munson','dice','regret','blackjack','stake','baccarat','control','disagree','answer','discussion','cited'];
+const fromHash=()=>{const i=NAMES.indexOf(location.hash.slice(1));if(i>=0){idx=i;deck.style.scrollBehavior='auto';deck.scrollLeft=i*deck.clientWidth;deck.style.scrollBehavior='';upd();}};
+addEventListener('hashchange',fromHash);requestAnimationFrame(fromHash);
+
+/* coins helper */
+const coinsHTML=(reds,anim)=>reds.map((r,i)=>`<div class="coin ${r?'r':''} ${anim?'flip':''}" style="animation-delay:${i*40}ms"></div>`).join('');
+const tossNine=()=>Array.from({length:9},()=>Math.random()<.5);
+$('coverTray').innerHTML=coinsHTML(tossNine(),true);
+
+/* game 1: roulette (European wheel), compared with Munson's equal-EV night */
+const WHEEL=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+const REDS=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const colorOf=n=>n===0?'#2a7a4b':REDS.has(n)?'#c8241b':'#1d1b1a';
+const OUT=[['red','Red'],['black','Black'],['odd','Odd'],['even','Even'],['d1','1-12'],['d2','13-24'],['d3','25-36']];
+let bank=100,bets={},staged=false,rounds=[],turns=0;
+{
+  const a=2*Math.PI/37;let g='';
+  WHEEL.forEach((n,i)=>{const s=i*a-Math.PI/2-a/2,e=s+a,R=100,r=62;
+    const p=(ang,rad)=>(Math.cos(ang)*rad).toFixed(2)+','+(Math.sin(ang)*rad).toFixed(2);
+    g+=`<path d="M${p(s,r)} L${p(s,R)} A${R},${R} 0 0 1 ${p(e,R)} L${p(e,r)} A${r},${r} 0 0 0 ${p(s,r)}Z" fill="${colorOf(n)}" stroke="var(--bg)" stroke-width="1"/>`;});
+  $('wheelG').innerHTML=g+'<circle r="100" fill="none" stroke="var(--ink)" stroke-width="2"/>';
+}
+const chipsOn=k=>bets[k]||0;
+const totalChips=()=>Object.values(bets).reduce((x,y)=>x+y,0);
+const drawTable=()=>{
+  let h=`<button class="zr ${chipsOn('n0')?'has':''}" data-k="n0" data-c="${chipsOn('n0')}" aria-label="Bet on zero">0</button>`;
+  for(const r of [3,2,1])for(let c=0;c<12;c++){const n=c*3+r;
+    h+=`<button class="${REDS.has(n)?'rd':'bk'} ${chipsOn('n'+n)?'has':''}" data-k="n${n}" data-c="${chipsOn('n'+n)}" style="grid-row:${4-r};grid-column:${c+2}" aria-label="Bet on ${n}">${n}</button>`;}
+  $('rl').innerHTML=h;
+  $('out').innerHTML=OUT.map(([k,t])=>`<button class="${chipsOn(k)?'has':''}" data-k="${k}" data-c="${chipsOn(k)}">${t}</button>`).join('');
+  $('bank').textContent='$'+bank;
+  const t=totalChips();$('betTotal').textContent=t?'$'+t*5+' on the table':'No chips down';
+};
+const place=e=>{const b=e.target.closest('button[data-k]');if(!b)return;
+  if(bank<5){$('msg').textContent='Out of money. Take chips back or reload the page.';return;}
+  bets[b.dataset.k]=chipsOn(b.dataset.k)+1;bank-=5;drawTable();};
+$('rl').addEventListener('click',place);$('out').addEventListener('click',place);
+$('clearBtn').onclick=()=>{bank+=5*totalChips();bets={};drawTable();$('msg').textContent='Chips taken back.';};
+$('mathBtn').onclick=()=>{$('msg').textContent='Red or black: 18 in 37, pays 1 to 1. A dozen: 12 in 37, pays 2 to 1. One number: 1 in 37, pays 35 to 1. Every one of them pays back about $4.86 for each $5 bet. That 2.7% is the house edge.';};
+$('jackBtn').onclick=()=>{staged=true;$('msg').textContent='Next spin is staged to land on a number someone picked.';};
+const payout=(k,n,c)=>{
+  if(k[0]==='n')return +k.slice(1)===n?c*5*36:0;
+  if(n===0)return 0;
+  const win={red:REDS.has(n),black:!REDS.has(n),odd:n%2===1,even:n%2===0,d1:n<=12,d2:n>12&&n<=24,d3:n>24}[k];
+  return win?c*5*(k[0]==='d'?3:2):0;
+};
+$('spinBtn').onclick=()=>{
+  const t=totalChips();if(!t){$('msg').textContent='Put at least one chip down first.';return;}
+  let n=Math.floor(Math.random()*37);
+  if(staged){const picks=Object.keys(bets).filter(k=>k[0]==='n').map(k=>+k.slice(1));n=picks.length?picks[Math.floor(Math.random()*picks.length)]:17;staged=false;}
+  const i=WHEEL.indexOf(n);turns+=3;
+  $('wheelG').style.transform=`rotate(${-(turns*360+i*360/37)}deg)`;
+  $('hub').textContent='';$('spinBtn').disabled=true;
+  const single=Object.keys(bets).filter(k=>k[0]==='n').reduce((x,k)=>x+bets[k],0)/t;
+  const win=Object.entries(bets).reduce((x,[k,c])=>x+payout(k,n,c),0);
+  setTimeout(()=>{
+    bank+=win;bets={};rounds.push(single);
+    $('hub').textContent=n;$('hub').style.color=n===0?'#2a7a4b':REDS.has(n)?'var(--red)':'var(--ink)';
+    $('msg').textContent=n+(n===0?' green':REDS.has(n)?' red':' black')+'. '+(win?'You get back $'+win+'.':'Nothing back this time.');
+    $('rounds').innerHTML=rounds.map((s,j)=>`<div><span style="width:5em">Spin ${j+1}</span><b style="width:${Math.max(2,s*60)}%"></b><span>${Math.round(s*100)}%</span></div>`).join('');
+    $('spinBtn').disabled=false;drawTable();
+  },matchMedia('(prefers-reduced-motion: reduce)').matches?50:2700);
+};
+drawTable();
+
+/* game 2: Vazsonyi's two deals (320) */
+const A=[600,700,800,900,1000,500],B=[500,600,700,800,900,1000];
+let mult=1;const votes={1:{A:0,B:0},1000:{A:0,B:0}};
+const fmt=v=>'$'+(v*mult).toLocaleString('en-US');
+const drawDeals=(hit)=>{
+  $('dealRows').innerHTML=A.map((a,i)=>`<tr class="${hit===i?'hit':''}"><td>${i+1}</td><td>${fmt(a)}</td><td>${fmt(B[i])}</td></tr>`).join('');
+};
+const drawVotes=()=>{
+  $('votes').innerHTML=[[1,'Hundreds'],[1000,'Hundreds of thousands']].map(([m,name])=>{
+    const v=votes[m],t=v.A+v.B||1;
+    return `<p style="margin:12px 0 4px;font-weight:650">${name}</p>`+['A','B'].map(d=>`<div class="vote"><button data-m="${m}" data-d="${d}" aria-label="Add a vote for ${d}">${d} +1</button><div class="meter"><b style="width:${v[d]/t*100}%"></b></div><span>${v[d]}</span></div>`).join('');
+  }).join('');
+};
+$('votes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;votes[b.dataset.m][b.dataset.d]++;drawVotes();});
+$('voteReset').onclick=()=>{for(const m in votes){votes[m].A=0;votes[m].B=0;}drawVotes();};
+const setMult=m=>{mult=m;$('smallBtn').setAttribute('aria-pressed',m===1);$('bigBtn').setAttribute('aria-pressed',m===1000);drawDeals();$('dealMsg').textContent='';};
+$('smallBtn').onclick=()=>setMult(1);$('bigBtn').onclick=()=>setMult(1000);
+const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+$('rollBtn').onclick=()=>{const i=Math.floor(Math.random()*6);drawDeals(i);$('die').textContent=faces[i];
+  $('dealMsg').textContent='Rolled '+(i+1)+'. A pays '+fmt(A[i])+', B pays '+fmt(B[i])+'.'+(i===5?' This is the roll that makes A hurt.':'');};
+$('revealBtn').onclick=()=>{$('dealMsg').textContent='Same six prizes in both deals, '+fmt(500)+' to '+fmt(1000)+', so the average is '+fmt(750)+' either way. A is better on five faces. B protects you from the 6.';};
+drawDeals();drawVotes();
+
+/* game 3: blackjack with bet sizing (my own simulation) */
+const SUITS=['♠','♥','♦','♣'],RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const newShoe=()=>{const d=[];for(const s of SUITS)for(const r of RANKS)d.push({r,s});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]];}return d;};
+const val=c=>c.r==='A'?11:['J','Q','K','10'].includes(c.r)?10:+c.r;
+const score=h=>{let t=0,a=0;for(const c of h){t+=val(c);if(c.r==='A')a++;}while(t>21&&a){t-=10;a--;}return{t,soft:a>0};};
+const isBJ=h=>h.length===2&&score(h).t===21;
+const playDealer=(d,shoe)=>{while(score(d).t<17)d.push(shoe.pop());return score(d).t;};
+const bjSettle=(p,d,bet)=>{ /* returns chips won (+) or lost (-) */
+  const pt=score(p).t;if(pt>21)return -bet;
+  const dt=score(d).t;if(dt>21||pt>dt)return bet;if(pt<dt)return -bet;return 0;};
+const cardHTML=(c,down)=>down?'<span class="pc down" aria-label="face-down card"></span>':`<span class="pc ${c.s==='♥'||c.s==='♦'?'r':''}">${c.r}${c.s}</span>`;
+let path=[100],hand=null,pathMsg=$('pathMsg');
+const drawHands=(reveal)=>{
+  if(!hand){$('dealerH').innerHTML='';$('playerH').innerHTML='';return;}
+  $('dealerH').innerHTML=hand.d.map((c,i)=>cardHTML(c,i===1&&!reveal)).join('')+(reveal?`<span class="tot">${score(hand.d).t}</span>`:'');
+  $('playerH').innerHTML=hand.p.map(c=>cardHTML(c)).join('')+`<span class="tot">${score(hand.p).t}</span>`;
+};
+const setPlaying=on=>{$('hitBtn').disabled=!on;$('standBtn').disabled=!on;document.querySelectorAll('#stakeBtns button').forEach(b=>b.disabled=on);};
+const drawPath=()=>{
+  const s=$('pathSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const pad={l:44,r:14,t:14,b:28};const max=Math.max(200,...path);
+  const x=i=>pad.l+(W-pad.l-pad.r)*i/10,y=v=>H-pad.b-(H-pad.t-pad.b)*v/max;
+  let g=[0,max/2,max].map(v=>Math.round(v)).map(v=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pad.l-8}" y="${y(v)+5}" text-anchor="end" font-size="14" fill="var(--soft)">${v}</text>`).join('');
+  g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(100)}" y2="${y(100)}" stroke="var(--silver)" stroke-dasharray="4 4"/>`;
+  g+=`<text x="${W-pad.r}" y="${H-8}" text-anchor="end" font-size="14" fill="var(--soft)">hand 10</text><text x="${pad.l}" y="${H-8}" font-size="14" fill="var(--soft)">start</text>`;
+  g+=`<polyline fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round" points="${path.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+  g+=path.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--red)"/>`).join('');
+  s.innerHTML=g;
+};
+const pathRO=new ResizeObserver(drawPath);pathRO.observe($('pathFig'));
+const finish=(won,note)=>{
+  const now=path[path.length-1]+won;path.push(now);hand.done=true;drawHands(true);drawPath();setPlaying(false);
+  const left=11-path.length;
+  pathMsg.textContent=note+' '+(won>0?'Won '+won:won<0?'Lost '+(-won):'Push')+'. Now '+now+' chips. '+(now<=0?'Busted.':left?left+' hands left.':'Done: '+now+' chips.');
+};
+$('stakeBtns').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-s]');if(!b)return;
+  const have=path[path.length-1];
+  if(path.length>10){pathMsg.textContent='Ten hands done. You finished with '+have+' chips. Press Start over.';return;}
+  if(have<=0){pathMsg.textContent='Out of chips. Press Start over.';return;}
+  const shoe=newShoe();
+  hand={shoe,bet:Math.max(1,Math.round(have*+b.dataset.s)),p:[shoe.pop(),shoe.pop()],d:[shoe.pop(),shoe.pop()]};
+  drawHands(false);
+  if(isBJ(hand.p)||isBJ(hand.d)){
+    if(isBJ(hand.p)&&isBJ(hand.d))return finish(0,'Both have blackjack.');
+    if(isBJ(hand.p))return finish(Math.round(hand.bet*1.5),'Blackjack!');
+    return finish(-hand.bet,'Dealer has blackjack.');
+  }
+  setPlaying(true);pathMsg.textContent='Betting '+hand.bet+'. Hit or stand?';
+});
+$('hitBtn').onclick=()=>{if(!hand||hand.done)return;hand.p.push(hand.shoe.pop());drawHands(false);
+  if(score(hand.p).t>21)finish(-hand.bet,'Bust.');};
+$('standBtn').onclick=()=>{if(!hand||hand.done)return;const dt=playDealer(hand.d,hand.shoe);
+  finish(bjSettle(hand.p,hand.d,hand.bet),'Dealer has '+dt+(dt>21?', bust.':'.'));};
+$('pathReset').onclick=()=>{path=[100];hand=null;drawHands();setPlaying(false);drawPath();pathMsg.textContent='10 hands left. 100 chips.';};
+const autoHand=bet=>{ /* standard hit/stand strategy, no splits or doubles */
+  const shoe=newShoe(),p=[shoe.pop(),shoe.pop()],d=[shoe.pop(),shoe.pop()];
+  if(isBJ(p)||isBJ(d))return isBJ(p)&&isBJ(d)?0:isBJ(p)?bet*1.5:-bet;
+  const up=val(d[0]);
+  for(;;){const s=score(p);
+    if(s.t>21)return -bet;
+    const hit=s.soft?s.t<=17||(s.t===18&&up>=9):s.t<=11||(s.t<=16&&(up>=7||(s.t===12&&up<=3)));
+    if(!hit)break;p.push(shoe.pop());}
+  playDealer(d,shoe);return bjSettle(p,d,bet);
+};
+$('simBtn').onclick=()=>{
+  const res=[.1,.25,.5,1].map(f=>{
+    const out=[];for(let q=0;q<1000;q++){let m=100;for(let t=0;t<10&&m>=1;t++)m+=autoHand(Math.max(1,Math.round(m*f)));out.push(m);}
+    out.sort((a,b)=>a-b);return{f,med:out[500],lost:out.filter(v=>v<100).length/10,broke:out.filter(v=>v<1).length/10};
+  });
+  const top=Math.max(...res.map(r=>r.med),1);
+  $('sim').innerHTML=`<div class="row hd"><span>Bet</span><span>Typical finish</span><span>Lost money</span><span>Busted</span></div>`+res.map(r=>`<div class="row"><span>${r.f===1?'All in':Math.round(r.f*100)+'%'}</span><span style="display:flex;align-items:center;gap:6px"><b style="width:${Math.max(1,r.med/top*80)}%"></b>${Math.round(r.med)}</span><span>${r.lost.toFixed(0)}%</span><span>${r.broke.toFixed(0)}%</span></div>`).join('')+`<p class="small" style="margin-top:8px">Typical finish is the median player's chips after 10 hands.</p>`;
+};
+
+/* game 4: baccarat with a results board */
+const bv=c=>c.r==='A'?1:['10','J','Q','K'].includes(c.r)?0:+c.r;
+const btot=h=>h.reduce((x,c)=>x+bv(c),0)%10;
+const bacHand=()=>{
+  const sh=newShoe(),p=[sh.pop(),sh.pop()],b=[sh.pop(),sh.pop()];
+  let pt=btot(p),bt=btot(b);
+  if(pt<8&&bt<8){
+    let p3=null;
+    if(pt<=5){p3=sh.pop();p.push(p3);}
+    bt=btot(b);
+    let draw;
+    if(p3===null)draw=bt<=5;
+    else{const v=bv(p3);draw=bt<=2||(bt===3&&v!==8)||(bt===4&&v>=2&&v<=7)||(bt===5&&v>=4&&v<=7)||(bt===6&&(v===6||v===7));}
+    if(draw)b.push(sh.pop());
+  }
+  pt=btot(p);bt=btot(b);
+  return{p,b,w:pt>bt?'P':bt>pt?'B':'T'};
+};
+let road=[],bBank=100,follows=0,betsMade=0;
+for(let i=0;i<14;i++)road.push(bacHand().w);
+const drawRoad=()=>{$('road').innerHTML=road.map(w=>`<span class="${w}">${w}</span>`).join('');$('road').scrollLeft=1e6;};
+const lastNonTie=()=>{for(let i=road.length-1;i>=0;i--)if(road[i]!=='T')return road[i];return null;};
+const streak=()=>{const l=lastNonTie();let n=0;for(let i=road.length-1;i>=0;i--){if(road[i]==='T')continue;if(road[i]===l)n++;else break;}return{l,n};};
+const bet=side=>{
+  if(bBank<10){$('bMsg').textContent='Out of money. Reload the page to start again.';return;}
+  const before=lastNonTie();if(side!=='T'){betsMade++;if(side===before)follows++;}
+  const h=bacHand();bBank-=10;
+  if(h.w===side)bBank+=side==='T'?90:side==='B'?19.5:20;
+  else if(h.w==='T')bBank+=10;
+  road.push(h.w);drawRoad();
+  $('pCards').innerHTML=h.p.map(c=>cardHTML(c)).join('');$('bCards').innerHTML=h.b.map(c=>cardHTML(c)).join('');
+  $('pTot').textContent=btot(h.p);$('bTot').textContent=btot(h.b);
+  $('bBank').textContent='$'+(+bBank.toFixed(2));
+  const name={P:'Player',B:'Banker',T:'Tie'};
+  $('bMsg').textContent=name[h.w]+(h.w==='T'?'.':' wins.')+(h.w===side?' You win.':h.w==='T'?' Your bet comes back.':' You lose $10.');
+  const s=streak();
+  $('follow').textContent=`You bet on whoever just won ${follows} of ${betsMade} time${betsMade===1?'':'s'}. The board now shows ${name[s.l]} ${s.n} in a row.`;
+};
+$('betP').onclick=()=>bet('P');$('betB').onclick=()=>bet('B');$('betT').onclick=()=>bet('T');
+$('bOdds').onclick=()=>{const b=$('bOddsBox');b.hidden=!b.hidden;$('bOdds').textContent=b.hidden?'Show the odds':'Hide the odds';};
+drawRoad();
+
+upd();
+}
+</script>
+</body>
+</html>
